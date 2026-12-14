@@ -1,0 +1,33 @@
+import assert from "node:assert/strict";
+import { answer } from "../../src/lib/rag/pipeline";
+import { language } from "../../src/lib/rag/language";
+import { availableDocuments } from "../../src/lib/rag/documents";
+async function main(){
+ process.env.KMS_GENERAL="on";process.env.KMS_SEMANTIC="off";process.env.KMS_RERANK="off";process.env.KMS_REWRITE_AI="off";
+ delete process.env.KMS_OLLAMA_MODEL;for(const k of ["KMS_AI_KEY","GRADKNOW_AI_KEY","ANTHROPIC_API_KEY"]) delete process.env[k];
+ let checks=0;const check=(name:string,ok:unknown)=>{assert.ok(ok,name);checks++;console.log("PASS "+name)};
+ check("English detected",language("How much is the tuition?")==="en");
+ check("Filipino detected",language("Magkano po ang tuition?")==="fil");
+ let a=await answer("Magkano po ang masteral sa PUP?");
+ check("Filipino fees retain stored amounts",a.answer.includes("Matrikula")&&a.answer.includes("750.00")&&a.answer.includes("31,500.00"));
+ a=await answer("Paano po ako mag-apply?");
+ check("Filipino applicant steps",a.answer.includes("Mag-apply online")&&a.answer.includes("Kumpirmahin")&&a.answer.includes("pup.edu.ph/iapply/GSEE"));
+ a=await answer("Ano ang mga requirements para mag-apply sa graduate school?");
+ check("Filipino requirements",a.answer.includes("Mga dokumento")&&a.answer.includes("Na-download at pirmadong"));
+ a=await answer("Can I download the leave of absence form?");
+ check("actual LOA file link",a.documents?.length===1&&a.documents[0].url.endsWith("leave-of-absence-request-form.docx"));
+ a=await answer("Pahingi po ng GSR Form No. 03A");
+ check("exact form number distinguishes 03A from 03",a.documents?.length===1&&a.documents[0].url.includes("03a")&&a.answer.includes("Narito"));
+ a=await answer("What documents are available?");
+ check("document catalog matches current downloadable files",a.documents?.length===(await availableDocuments()).length&&a.documents!.length>10);
+ a=await answer("How much is MBA tuition at PUP?");
+ check("other program not answered with CpE fee",!a.answer.includes("750")&&a.answer.includes("official PUP"));
+ a=await answer("How do I get my ePermit?");
+ check("account-specific instructions link",a.answer.includes("iapply/procedure/gsee")&&a.answer.includes("cannot access"));
+ a=await answer("Ano ang parking fee sa PUP?");
+ check("Filipino school abstention",a.mode==="official"&&!a.hit&&a.answer.includes("Hindi ko makumpirma"));
+ a=await answer("Hello po");
+ check("Filipino greeting",a.answer.includes("Kumusta"));
+ console.log(checks+" applicant checks passed.");
+}
+main().catch(e=>{console.error(e);process.exitCode=1});
