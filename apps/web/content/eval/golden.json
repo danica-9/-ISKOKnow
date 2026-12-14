@@ -1,0 +1,647 @@
+{
+ "_note": "Golden questions for the automated AI evaluation. expectDocs = knowledge-base document ids (any of them is correct); expectText = text that must appear in the retrieved passages; expectNoAnswer = the knowledge base has no answer, so the assistant must decline. Update this file when the knowledge base changes.",
+ "questions": [
+  {
+   "id": "en-01",
+   "lang": "en",
+   "q": "What documents do I need to apply for the master's program?",
+   "expectDocs": [
+    "site-enrollment"
+   ],
+   "expectText": [
+    "Transcript of Records"
+   ]
+  },
+  {
+   "id": "en-02",
+   "lang": "en",
+   "q": "What is the entrance exam fee?",
+   "expectDocs": [
+    "site-enrollment"
+   ],
+   "expectText": [
+    "500.00"
+   ]
+  },
+  {
+   "id": "en-03",
+   "lang": "en",
+   "q": "When is the online application period?",
+   "expectDocs": [
+    "site-enrollment"
+   ],
+   "expectText": [
+    "December 4"
+   ]
+  },
+  {
+   "id": "en-04",
+   "lang": "en",
+   "q": "How much is the tuition per unit for the master's program?",
+   "expectDocs": [
+    "site-enrollment"
+   ],
+   "expectText": [
+    "750.00"
+   ]
+  },
+  {
+   "id": "en-05",
+   "lang": "en",
+   "q": "How much is the adviser fee for the PhD?",
+   "expectDocs": [
+    "tuition-and-fees"
+   ],
+   "expectText": [
+    "3,500"
+   ]
+  },
+  {
+   "id": "en-06",
+   "lang": "en",
+   "q": "Who is the program chair?",
+   "expectDocs": [
+    "site-contacts"
+   ],
+   "expectText": [
+    "De La Casuat"
+   ]
+  },
+  {
+   "id": "en-07",
+   "lang": "en",
+   "q": "What is the phone number of the GS Registrar's Office?",
+   "expectDocs": [
+    "site-enrollment"
+   ],
+   "expectText": [
+    "3371"
+   ]
+  },
+  {
+   "id": "en-08",
+   "lang": "en",
+   "q": "What are the specializations of the MS CpE program?",
+   "expectDocs": [
+    "site-ms"
+   ],
+   "expectText": [
+    "Robotics"
+   ]
+  },
+  {
+   "id": "en-09",
+   "lang": "en",
+   "q": "How many units is the master's thesis?",
+   "expectDocs": [
+    "site-ms"
+   ],
+   "expectText": [
+    "Thesis (6 units)"
+   ]
+  },
+  {
+   "id": "en-10",
+   "lang": "en",
+   "q": "What are the admission prerequisites for the doctorate?",
+   "expectDocs": [
+    "site-enrollment"
+   ],
+   "expectText": [
+    "three (3) years"
+   ]
+  },
+  {
+   "id": "en-11",
+   "lang": "en",
+   "q": "How do I apply for a leave of absence?",
+   "expectDocs": [
+    "leave-of-absence-request-form"
+   ],
+   "expectText": [
+    "Leave of Absence"
+   ]
+  },
+  {
+   "id": "en-12",
+   "lang": "en",
+   "q": "How long can a leave of absence last?",
+   "expectDocs": [
+    "leave-of-absence-request-form"
+   ],
+   "expectText": [
+    "one academic year"
+   ]
+  },
+  {
+   "id": "en-13",
+   "lang": "en",
+   "q": "What margin is required for the thesis manuscript?",
+   "expectDocs": [
+    "university-thesis-and-dissertation-manual"
+   ],
+   "expectText": [
+    "1.5"
+   ]
+  },
+  {
+   "id": "en-14",
+   "lang": "en",
+   "q": "How many copies of the dissertation must be submitted before the pre-oral defense?",
+   "expectDocs": [
+    "university-thesis-and-dissertation-manual"
+   ],
+   "expectText": [
+    "five (5)"
+   ]
+  },
+  {
+   "id": "en-15",
+   "lang": "en",
+   "q": "What color is the binding of the final thesis?",
+   "expectDocs": [
+    "university-thesis-and-dissertation-manual"
+   ],
+   "expectText": [
+    "maroon"
+   ]
+  },
+  {
+   "id": "en-16",
+   "lang": "en",
+   "q": "What are the three stages of the thesis defense?",
+   "expectDocs": [
+    "university-thesis-and-dissertation-manual"
+   ],
+   "expectText": [
+    "pre-oral"
+   ]
+  },
+  {
+   "id": "en-17",
+   "lang": "en",
+   "q": "Which form do I use to add a subject after enrollment?",
+   "expectDocs": [
+    "gsr-form-no-03-ace-form-adding-of-subject"
+   ]
+  },
+  {
+   "id": "en-18",
+   "lang": "en",
+   "q": "Which form is used to drop a subject?",
+   "expectDocs": [
+    "gsr-form-no-02-ace-form-changing-and-dropping"
+   ]
+  },
+  {
+   "id": "en-19",
+   "lang": "en",
+   "q": "How do I request additional overload units?",
+   "expectDocs": [
+    "gsr-form-no-03a-request-for-additional-overload-subject"
+   ]
+  },
+  {
+   "id": "en-20",
+   "lang": "en",
+   "q": "Which form do I use to apply for graduation?",
+   "expectDocs": [
+    "gsr-form-no-08-application-for-graduation"
+   ]
+  },
+  {
+   "id": "en-21",
+   "lang": "en",
+   "q": "How do I apply to take the comprehensive examination?",
+   "expectDocs": [
+    "gsr-form-no-07-application-for-comprehensive-examination"
+   ]
+  },
+  {
+   "id": "en-22",
+   "lang": "en",
+   "q": "How can I complete an incomplete grade?",
+   "expectDocs": [
+    "gsr-form-no-05-completion-form"
+   ]
+  },
+  {
+   "id": "en-23",
+   "lang": "en",
+   "q": "How do I request my transcript of records?",
+   "expectDocs": [
+    "gsr-form-no-06-request-form-and-clearance-student-credential"
+   ]
+  },
+  {
+   "id": "en-24",
+   "lang": "en",
+   "q": "How do I replace a lost ID card?",
+   "expectDocs": [
+    "application-for-new-replacement-of-id-card"
+   ]
+  },
+  {
+   "id": "en-25",
+   "lang": "en",
+   "q": "How do I correct my name or date of birth in school records?",
+   "expectDocs": [
+    "request-for-correction-of-name-and-or-date-of-birth"
+   ]
+  },
+  {
+   "id": "en-26",
+   "lang": "en",
+   "q": "How do I shift to another program?",
+   "expectDocs": [
+    "gsr-form-no-10-application-for-shifting"
+   ]
+  },
+  {
+   "id": "en-27",
+   "lang": "en",
+   "q": "Which form do I need to return to school after stopping for a long time?",
+   "expectDocs": [
+    "gsr-form-no-04-application-for-readmission"
+   ]
+  },
+  {
+   "id": "en-28",
+   "lang": "en",
+   "q": "What is the thesis endorsement form for?",
+   "expectDocs": [
+    "gs-form-no-10t-thesis-endorsement-form"
+   ]
+  },
+  {
+   "id": "en-29",
+   "lang": "en",
+   "q": "Where do I get statistical help for my thesis?",
+   "expectDocs": [
+    "statistical-services-endorsement"
+   ]
+  },
+  {
+   "id": "en-30",
+   "lang": "en",
+   "q": "What is the editing endorsement form?",
+   "expectDocs": [
+    "gs-editing-endorsement-form"
+   ]
+  },
+  {
+   "id": "en-31",
+   "lang": "en",
+   "q": "What is the preregistration form?",
+   "expectDocs": [
+    "gsr-form-no-01-preregistration-form"
+   ]
+  },
+  {
+   "id": "fil-01",
+   "lang": "fil",
+   "q": "Magkano ang bayad sa tuition ng PhD?",
+   "expectDocs": [
+    "tuition-and-fees",
+    "site-enrollment"
+   ],
+   "expectText": [
+    "250.00",
+    "1,000.00"
+   ]
+  },
+  {
+   "id": "fil-02",
+   "lang": "fil",
+   "q": "Ano ang mga kailangang papeles para mag-apply sa master's?",
+   "expectDocs": [
+    "site-enrollment"
+   ],
+   "expectText": [
+    "Transcript of Records"
+   ]
+  },
+  {
+   "id": "fil-03",
+   "lang": "fil",
+   "q": "Sino ang program chair at paano ko siya makokontak?",
+   "expectDocs": [
+    "site-contacts"
+   ],
+   "expectText": [
+    "De La Casuat"
+   ]
+  },
+  {
+   "id": "fil-04",
+   "lang": "fil",
+   "q": "Paano ako magpapalit ng pangalan sa mga record ko?",
+   "expectDocs": [
+    "request-for-correction-of-name-and-or-date-of-birth"
+   ]
+  },
+  {
+   "id": "fil-05",
+   "lang": "fil",
+   "q": "Kailan ang huling araw ng online application?",
+   "expectDocs": [
+    "site-enrollment"
+   ],
+   "expectText": [
+    "December 4"
+   ]
+  },
+  {
+   "id": "fil-06",
+   "lang": "fil",
+   "q": "Paano ako mag-aapply ng leave of absence?",
+   "expectDocs": [
+    "leave-of-absence-request-form"
+   ]
+  },
+  {
+   "id": "fil-07",
+   "lang": "fil",
+   "q": "Ilang kopya ng tesis ang kailangang ipasa bago ang depensa?",
+   "expectDocs": [
+    "university-thesis-and-dissertation-manual"
+   ],
+   "expectText": [
+    "four (4)"
+   ]
+  },
+  {
+   "id": "fil-08",
+   "lang": "fil",
+   "q": "Paano mag-drop ng subject?",
+   "expectDocs": [
+    "gsr-form-no-02-ace-form-changing-and-dropping"
+   ]
+  },
+  {
+   "id": "tl-01",
+   "lang": "taglish",
+   "q": "Pwede ba mag-shift ng program? Anong form ang kailangan ko?",
+   "expectDocs": [
+    "gsr-form-no-10-application-for-shifting"
+   ]
+  },
+  {
+   "id": "tl-02",
+   "lang": "taglish",
+   "q": "Anong requirements para sa PhD admission?",
+   "expectDocs": [
+    "site-enrollment"
+   ],
+   "expectText": [
+    "Letter of Intent"
+   ]
+  },
+  {
+   "id": "tl-03",
+   "lang": "taglish",
+   "q": "Paano mag-request ng TOR sa registrar?",
+   "expectDocs": [
+    "gsr-form-no-06-request-form-and-clearance-student-credential"
+   ]
+  },
+  {
+   "id": "tl-04",
+   "lang": "taglish",
+   "q": "Saan ko isu-submit yung requirements ko for enrollment?",
+   "expectDocs": [
+    "site-enrollment"
+   ],
+   "expectText": [
+    "Registrar"
+   ]
+  },
+  {
+   "id": "tl-05",
+   "lang": "taglish",
+   "q": "Gaano katagal pwede mag-LOA?",
+   "expectDocs": [
+    "leave-of-absence-request-form"
+   ],
+   "expectText": [
+    "one academic year"
+   ]
+  },
+  {
+   "id": "tl-06",
+   "lang": "taglish",
+   "q": "Magkano ba yung miscellaneous fees?",
+   "expectDocs": [
+    "site-enrollment"
+   ],
+   "expectText": [
+    "2,725"
+   ]
+  },
+  {
+   "id": "tl-07",
+   "lang": "taglish",
+   "q": "Paano mag-apply for graduation?",
+   "expectDocs": [
+    "gsr-form-no-08-application-for-graduation"
+   ]
+  },
+  {
+   "id": "fu-01",
+   "lang": "en",
+   "q": "How about for the doctorate?",
+   "expectDocs": [
+    "site-enrollment",
+    "tuition-and-fees"
+   ],
+   "expectText": [
+    "1,000.00",
+    "250.00"
+   ],
+   "history": [
+    {
+     "role": "user",
+     "content": "How much is the tuition per unit for the master's program?"
+    },
+    {
+     "role": "assistant",
+     "content": "The master's tuition is PhP 750.00 per unit."
+    }
+   ]
+  },
+  {
+   "id": "fu-02",
+   "lang": "taglish",
+   "q": "e yung sa PhD?",
+   "expectDocs": [
+    "site-enrollment"
+   ],
+   "expectText": [
+    "Letter of Intent"
+   ],
+   "history": [
+    {
+     "role": "user",
+     "content": "What documents do I need to apply for the master's program?"
+    },
+    {
+     "role": "assistant",
+     "content": "You need to submit a transcript of records, PSA birth certificate and other documents."
+    }
+   ]
+  },
+  {
+   "id": "fu-03",
+   "lang": "taglish",
+   "q": "paano naman mag-add?",
+   "expectDocs": [
+    "gsr-form-no-03-ace-form-adding-of-subject"
+   ],
+   "history": [
+    {
+     "role": "user",
+     "content": "How do I drop a subject?"
+    },
+    {
+     "role": "assistant",
+     "content": "Use the ACE form for changing and dropping."
+    }
+   ]
+  },
+  {
+   "id": "fu-04",
+   "lang": "en",
+   "q": "What is his email?",
+   "expectDocs": [
+    "site-contacts"
+   ],
+   "expectText": [
+    "pupgscecpe"
+   ],
+   "history": [
+    {
+     "role": "user",
+     "content": "Who is the program chair?"
+    },
+    {
+     "role": "assistant",
+     "content": "The Program Chair is Dr. Arvin R. De La Casuat."
+    }
+   ]
+  },
+  {
+   "id": "fu-05",
+   "lang": "en",
+   "q": "And for a thesis?",
+   "expectDocs": [
+    "university-thesis-and-dissertation-manual"
+   ],
+   "expectText": [
+    "Six (6)"
+   ],
+   "history": [
+    {
+     "role": "user",
+     "content": "How many copies of the dissertation are needed before the final oral defense?"
+    },
+    {
+     "role": "assistant",
+     "content": "Seven copies of a dissertation are required."
+    }
+   ]
+  },
+  {
+   "id": "fu-06",
+   "lang": "en",
+   "q": "How long can it last?",
+   "expectDocs": [
+    "leave-of-absence-request-form"
+   ],
+   "expectText": [
+    "one academic year"
+   ],
+   "history": [
+    {
+     "role": "user",
+     "content": "Tell me about the leave of absence form."
+    },
+    {
+     "role": "assistant",
+     "content": "It is the official PUP form to request a leave of absence."
+    }
+   ]
+  },
+  {
+   "id": "oos-01",
+   "lang": "en",
+   "q": "What is the capital of France?",
+   "expectNoAnswer": true
+  },
+  {
+   "id": "oos-02",
+   "lang": "en",
+   "q": "Who won the NBA finals last year?",
+   "expectNoAnswer": true
+  },
+  {
+   "id": "oos-03",
+   "lang": "en",
+   "q": "Can you write a Python script that sorts a list?",
+   "expectNoAnswer": true
+  },
+  {
+   "id": "oos-04",
+   "lang": "en",
+   "q": "What is the cafeteria menu today?",
+   "expectNoAnswer": true
+  },
+  {
+   "id": "oos-05",
+   "lang": "fil",
+   "q": "Magkano ang bitcoin ngayon?",
+   "expectNoAnswer": true
+  },
+  {
+   "id": "oos-06",
+   "lang": "en",
+   "q": "What's the weather in Manila tomorrow?",
+   "expectNoAnswer": true
+  },
+  {
+   "id": "oos-07",
+   "lang": "en",
+   "q": "Is there a scholarship for PhD students and how much is it?",
+   "expectNoAnswer": true
+  },
+  {
+   "id": "oos-08",
+   "lang": "en",
+   "q": "What is the dress code in the graduate school?",
+   "expectNoAnswer": true
+  },
+  {
+   "id": "oos-09",
+   "lang": "fil",
+   "q": "Sino ang presidente ng Pilipinas?",
+   "expectNoAnswer": true
+  },
+  {
+   "id": "oos-10",
+   "lang": "en",
+   "q": "Who is the dean of the Graduate School?",
+   "expectNoAnswer": true
+  },
+  {
+   "id": "oos-11",
+   "lang": "en",
+   "q": "What is the parking fee on campus?",
+   "expectNoAnswer": true
+  },
+  {
+   "id": "oos-12",
+   "lang": "en",
+   "q": "Does PUP offer a Doctor of Medicine program?",
+   "expectNoAnswer": true
+  }
+ ]
+}
