@@ -119,6 +119,66 @@ export type Answer = { answer: string; sources: string[]; documents?: DocumentLi
 
 export async function answer(q: string, rawHistory: unknown = [], opts: { institutionOnly?: boolean } = {}): Promise<Answer> {
   const lang = language(q), t = (en:string,fil:string) => choose(lang,en,fil);
+
+  // PUP official mission and vision
+  const n = q.toLowerCase()
+    .replace(/\b(?:vission|vison|bisyon|pangitain)\b/g, "vision")
+    .replace(/\b(?:mision|misyon)\b/g, "mission");
+
+  const asksMission = /\bmission\b/.test(n);
+  const asksVision = /\bvision\b/.test(n);
+  const graduateSchool = /\b(?:graduate school|grad school|pup gs)\b/.test(n);
+  const school = graduateSchool ||
+    /\b(?:pup|polytechnic university of the philippines)\b/.test(n);
+
+  const remaining = n
+    .replace(/\b(?:what|is|are|the|a|an|and|or|of|for|please|tell|show|give|me|your|our|about|statement|statements|mission|vision|ano|ang|ng|at|po|pakibigay|paki|naman|sa)\b/g, "")
+    .replace(/[^a-z0-9]/g, "");
+
+  if ((asksMission || asksVision) && (school || !remaining)) {
+    const title = graduateSchool
+      ? "PUP Graduate School"
+      : "Polytechnic University of the Philippines";
+
+    const vision = graduateSchool
+      ? t(
+          "The PUP Graduate School envisions itself as a world-class center of graduate education.",
+          "Nilalayon ng PUP Graduate School na maging pandaigdigang sentro ng edukasyong gradwado."
+        )
+      : t(
+          "A Leading Comprehensive Polytechnic University in Asia",
+          "Isang nangungunang komprehensibong politeknikong unibersidad sa Asya."
+        );
+
+    const mission = graduateSchool
+      ? t(
+          "Mission summary: Promote excellence in graduate instruction, research, extension, community service, production, institutional partnerships, international and local collaboration, and stakeholder empowerment.",
+          "Buod ng misyon: Itaguyod ang kahusayan sa edukasyong gradwado, pananaliksik, paglilingkod sa komunidad, produksyon, mga pakikipagtulungan, at pagpapalakas ng mga stakeholder."
+        )
+      : t(
+          "Advance an inclusive, equitable, and globally relevant polytechnic education towards national development.",
+          "Isulong ang inklusibo, patas, at pandaigdigang makabuluhang edukasyong politekniko tungo sa pambansang kaunlaran."
+        );
+
+    const url = graduateSchool
+      ? "https://www.pup.edu.ph/gs/vm"
+      : "https://www.pup.edu.ph/about/vm";
+
+    const parts = [title];
+
+    if (asksVision) parts.push(t("Vision: ", "Bisyon: ") + vision);
+    if (asksMission) parts.push(t("Mission: ", "Misyon: ") + mission);
+
+    parts.push(t("Official source: ", "Opisyal na sanggunian: ") + url);
+
+    return {
+      answer: parts.join("\n\n"),
+      sources: [title + " - Official Vision and Mission"],
+      hit: true,
+      mode: "official"
+    };
+  }
+
   const unavailable = () => t(noData([]) + "\nOfficial PUP Graduate School: " + GS, "Hindi ko makumpirma ang sagot mula sa mga naka-upload na talaan ng paaralan. Pakilinaw ang iyong tanong o makipag-ugnayan sa Program Chair o Registrar.\nOpisyal na PUP Graduate School: " + GS);
   const { branding: b } = await getSite(), who = assistantLabel(b), org = b.unitName || b.organization;
   if (isGreeting(q, [...tok(who), ...tok(b.systemName)])) return { answer: t(hello(who, org), `Kumusta! Ako si ${who}, ang assistant para sa PUP Graduate School. Paano kita matutulungan?`), sources: [], hit: true };
