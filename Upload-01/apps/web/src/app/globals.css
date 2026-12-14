@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+/* Tailwind is kept as the kms framework default; the GRADKnow look lives in gradknow.css. */
+@layer base {
+  html { background: #030a17; }
+}
